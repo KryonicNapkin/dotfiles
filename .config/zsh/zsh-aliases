@@ -28,7 +28,6 @@ alias vim='nvim'
 # Terminal swallowing
 alias feh='devour feh'
 alias zathura='devour zathura'
-alias mpv='devour mpv'
 
 # Mirrors
 alias mirror="sudo reflector -f 30 -l 30 --number 10 --verbose --save /etc/pacman.d/mirrorlist"
@@ -37,9 +36,7 @@ alias mirrors="sudo reflector --latest 50 --number 20 --sort score --save /etc/p
 alias mirrora="sudo reflector --latest 50 --number 20 --sort age --save /etc/pacman.d/mirrorlist"
 
 # Colorize grep output (good for log files)
-alias grep='grep --color=auto'
-alias egrep='egrep --color=auto'
-alias fgrep='fgrep --color=auto'
+alias grep='grep --color=always'
 
 # confirm before overwriting something
 alias cp="cp -i"
@@ -47,6 +44,8 @@ alias mv='mv -i'
 alias rm='rm -i'
 
 # Directories
+alias comdirs='~/.local/bin/scripts/misc/comdirs.sh'
+alias adir='~/.local/bin/scripts/misc/adir.sh'
 alias lbin='cd ~/.local/bin'
 alias lshare='cd ~/.local/share'
 alias lstate='cd ~/.local/state'
