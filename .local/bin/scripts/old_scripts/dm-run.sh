@@ -9,6 +9,6 @@
 # Variables
 
 # Start of Code
-j4-dmenu-desktop --dmenu="$dmdpy Run:"
+ls $shared/applications | cut -f1 -d"." | $dmdpy "Run: "
 
 # End of Code

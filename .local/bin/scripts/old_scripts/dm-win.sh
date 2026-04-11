@@ -10,6 +10,9 @@
 
 # Start of Code
 win="$(wmctrl -l | sort | $dmdpy "Window list:" "$@" | cut -d ' ' -f 1)"
-[ "$win" ] && wmctrl -ia "$win" &
+
+if [[ -n "$win" ]]; then 
+    wmctrl -ia "$win"
+fi
 
 # End of Code
