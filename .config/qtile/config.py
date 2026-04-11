@@ -61,7 +61,7 @@ kdeconnect = "kdeconnect-app"
 virtmngr = "virt-manager"
 hptoolbox = "hp-toolbox"
 superproductivity = "superproductivity"
-dispplan = "feh {}/Pictures/Screenshots/rozvrch_II_E.png".format(HOMEDIR)
+dispplan = "feh {}/Pictures/Screenshots/Rozvrch.png".format(HOMEDIR)
 updates = "{}misc/updates.sh".format(SCRIPTD)
 restartprocs = "{}prep.sh".format(SCRIPTD)
 mutemic = "{}misc/mice-mute.sh".format(SCRIPTD)
@@ -72,17 +72,11 @@ dunstclose = "{}misc/dunst-close.sh".format(SCRIPTD)
 @hook.subscribe.client_new
 def new_client(client):
     if client.name == 'Mozilla Thunderbird':
-        client.togroup('8')
-
-@hook.subscribe.client_new
-def new_client(client):
+        client.togroup(8)
     if client.name == 'Discord':
-        client.togroup('9')
-
-@hook.subscribe.client_new
-def new_client(client):
+        client.togroup(9)
     if client.name == 'Steam':
-        client.togroup('0')
+        client.togroup(0)
 
 @hook.subscribe.client_killed
 def client_killed(client):
@@ -178,23 +172,24 @@ keys = [
     Key([mod, alt], "c", lazy.spawn(dunstclose), desc="Close dunst notification"),
     Key([mod, alt], "m", lazy.spawn(mutemic), desc="Mute microphone"),
 
-    # dmenu keybindings
+    # rofi keybindings
     KeyChord([mod], "r", [
-        Key([], "a", lazy.spawn("{}dm-avr_code.sh".format(SCRIPTD)), desc="Open Arduino sketches menu"),
-        Key([], "r", lazy.spawn("{}dm-run.sh".format(SCRIPTD)), desc="Open Dmenu"),
-        Key([], "b", lazy.spawn("{}dm-bin.sh".format(SCRIPTD)), desc="Open dmenu (/bin dir)"),
-        Key([], "p", lazy.spawn("{}dm-pwr.sh".format(SCRIPTD)), desc="Open dmenu Powermenu"),
-        Key([], "w", lazy.spawn("{}dm-wiki.sh".format(SCRIPTD)), desc="Open dmenu Arch-wiki"),
-        Key([], "c", lazy.spawn("{}dm-clip.sh".format(SCRIPTD)), desc="Open dmenu clipmenu"),
-        Key([], "g", lazy.spawn("{}dm-gm.sh".format(SCRIPTD)), desc="Open dmenu 'gamemode' menu"),
-        Key([], "d", lazy.spawn("{}dm-win.sh".format(SCRIPTD)), desc="Open list of opened windows"),
-        Key([], "i", lazy.spawn("{}dm-pkginf.sh".format(SCRIPTD)), desc="Open Package info menu"),
-        Key([], "e", lazy.spawn("{}dm-dots.sh".format(SCRIPTD)), desc="Open Configs Edits"),
-        Key([], "q", lazy.spawn("{}dm-qkl.sh".format(SCRIPTD)), desc="Open dmenu Quicklinks"),
-        Key([], "s", lazy.spawn("{}dm-scrt.sh".format(SCRIPTD)), desc="Open dmenu Screenshot utillity"),
-        Key([], "m", lazy.spawn("{}dm-man.sh".format(SCRIPTD)), desc="Open manpages menu"),
-        Key([], "k", lazy.spawn("{}dm-scpwiki.sh".format(SCRIPTD)), desc="Open SCP wiki entries list"),
-        Key([], "v", lazy.spawn("{}dm-vms.sh".format(SCRIPTD)), desc="Open dmenu's VMs manager"),
+        Key([], "a", lazy.spawn("{}avr_projects_menu.sh".format(SCRIPTD)), desc="Open Arduino sketches menu"),
+        Key([], "r", lazy.spawn("{}run_menu.sh".format(SCRIPTD)), desc="Open rofi"),
+        Key([], "b", lazy.spawn("{}bin_menu.sh".format(SCRIPTD)), desc="Open rofi (/bin dir)"),
+        Key([], "p", lazy.spawn("{}power_menu.sh".format(SCRIPTD)), desc="Open rofi Powermenu"),
+        Key([], "w", lazy.spawn("{}archwiki.sh".format(SCRIPTD)), desc="Open rofi Arch-wiki"),
+        Key([], "c", lazy.spawn("{}clipmenu.sh".format(SCRIPTD)), desc="Open rofi clipmenu"),
+        Key([], "g", lazy.spawn("{}gamemode_menu.sh".format(SCRIPTD)), desc="Open rofi 'gamemode' menu"),
+        Key([], "d", lazy.spawn("{}window_menu.sh".format(SCRIPTD)), desc="Open list of opened windows"),
+        Key([], "i", lazy.spawn("{}pkginfo.sh".format(SCRIPTD)), desc="Open Package info menu"),
+        Key([], "e", lazy.spawn("{}emoji_menu.sh".format(SCRIPTD)), desc="Open Emoji menu"),
+        # Key([], "e", lazy.spawn("{}dm-dots.sh".format(SCRIPTD)), desc="Open Configs Edits"),
+        Key([], "q", lazy.spawn("{}quicklinks_menu.sh".format(SCRIPTD)), desc="Open rofi Quicklinks"),
+        Key([], "s", lazy.spawn("{}screenshot.sh".format(SCRIPTD)), desc="Open rofi Screenshot utillity"),
+        Key([], "m", lazy.spawn("{}manpages_menu.sh".format(SCRIPTD)), desc="Open manpages menu"),
+        Key([], "k", lazy.spawn("{}scp-wiki_menu.sh".format(SCRIPTD)), desc="Open SCP wiki entries list"),
+        Key([], "v", lazy.spawn("{}virtual_machines_menu.sh".format(SCRIPTD)), desc="Open rofi's VMs manager"),
     ]),
 
     # Toggle between different layouts as defined below
@@ -531,10 +526,11 @@ floating_layout = layout.Floating(float_rules=[
     Match(wm_class='Display'),  # ImageMagick
     Match(wm_class='Alafloat'),  # Floating Alacritty Terminal
     Match(wm_class='qalculate-gtk'),  # Floating Alacritty Terminal
+    Match(wm_class='feh'), # Image viewer
     Match(title='KDE Connect'), # KDE Connect app
     Match(title='test'), # Testing raylib.h simple to use graphics library
     Match(title='About Mozilla Thunderbird'),  # About Thunderbird
-    Match(title='feh [1 of 1] - {}/Pictures/Screenshots/rozvrch_II_E.png'.format(HOMEDIR)), # Feh
+    # Match(title='feh [1 of 1] - {}/Pictures/Screenshots/rozvrch_II_E.png'.format(HOMEDIR)), # Feh
     Match(title='pinentry'),  # GPG key password entry
 ], **layout_theme)
 
