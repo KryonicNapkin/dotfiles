@@ -10,7 +10,7 @@ require "user.lualine"
 require "user.comment"
 require "user.colorizer"
 
-vim.g.arduino_serial_cmd = 'picocom {port} -b {baud} -l'
+vim.g.arduino_serial_cmd = 'picocom --omap crcrlf,delbs {port} -b {baud} -l --echo'
 vim.opt.termguicolors = true
 require("bufferline").setup{}
 require("todo-comments").setup{}
