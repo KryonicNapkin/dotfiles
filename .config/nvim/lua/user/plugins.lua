@@ -47,6 +47,7 @@ return packer.startup(function(use)
     use "windwp/nvim-autopairs" -- Auropairs, integrates with both cmp and treesitter
     use "RRethy/vim-illuminate" -- higlights the word under the cursor
     use "nvim-tree/nvim-web-devicons"
+    use "RRethy/nvim-align" -- For aligning text
 
     -- Multi cursor
     use "mg979/vim-visual-multi"
@@ -84,6 +85,14 @@ return packer.startup(function(use)
     -- My snippets
     use "L3MON4D3/LuaSnip"       -- snippet engine
     use "rafamadriz/friendly-snippets"  -- Snippet engine
+
+    -- C3
+    use {
+        "wstucco/c3.nvim",
+        config = function ()
+            require('c3')
+        end
+    }
 
     -- Colorscheme
     use "navarasu/onedark.nvim" -- Onedark Colorscheme
