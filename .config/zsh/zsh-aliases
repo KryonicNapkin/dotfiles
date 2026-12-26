@@ -79,3 +79,6 @@ alias archlinx-fix-keys="sudo pacman-key --init && sudo pacman-key --populate ar
 
 # systemd
 alias mach_list_systemctl="systemctl list-unit-files --state=enabled"
+
+# C book exercises
+alias cbook_gcc="gcc -std=c89"

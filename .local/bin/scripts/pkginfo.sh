@@ -5,8 +5,10 @@
 # Select a package
 
 # Code
+ROFICMD="rofi -show drun -no-history -matching prefix -drun-match-fields name -no-tokenize"
+
 FILEPATH="/tmp/pkg_info_tmp.txt"
-PACKAGE=$(pacman -Qq | rofi -i -dmenu -p "Package:")
+PACKAGE=$(pacman -Qq | $ROFICMD -i -dmenu -p "Package:")
 
 if [[ -z $PACKAGE ]]; then
     exit 0

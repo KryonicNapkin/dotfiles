@@ -28,14 +28,14 @@
 #define STATUS_DISCHARGING_STRING                "Discharging"
 #define STATUS_FULL_STRING                       "Full"
 
-static const unsigned int minimum_cap          = 30;
-static const unsigned int critical_cap         = 10;
+static const unsigned int minimum_cap          = 20;
+static const unsigned int critical_cap         = 05;
 
 /*---------------------------------------------------------------------------*/
 /*                            NOTIFICATION TYPES                             */
 /*---------------------------------------------------------------------------*/
 static const char* battery_notify_name         = "Battery alerter";
-static const int notification_delay_ms         = 5000;
+static const int notification_delay_ms         = 1000;
 
 /* 
  * LOW_CAPACITY notification is triggered when the battery's capacity is less than the

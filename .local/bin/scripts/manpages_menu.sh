@@ -5,7 +5,9 @@
 # Select a man page to view in terminal
 
 # Code
-BOLD_CHOICE=$(man -k . | awk '{$3="-"; print $0}' | rofi -i -dmenu -p "Man:")
+ROFICMD="rofi -show drun -no-history -matching prefix -drun-match-fields name -no-tokenize"
+
+BOLD_CHOICE=$(man -k . | awk '{$3="-"; print $0}' | $ROFICMD -i -dmenu -p "Man:")
 
 if [[ -z $BOLD_CHOICE ]]; then
     exit 0

@@ -7,4 +7,5 @@
 # Alt+1:       Copy the selected emoji in clipboard
 
 # Code
-rofi -i -modi emoji -show emoji
+ROFICMD="rofi -no-history -matching prefix -drun-match-fields name -no-tokenize"
+$ROFICMD -i -modi emoji -show emoji

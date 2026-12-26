@@ -6,6 +6,7 @@
 
 # Code
 
-word=$(:| rofi -i -dmenu -p "Enter english word:")
+ROFICMD="rofi -show drun -no-history -matching prefix -drun-match-fields name -no-tokenize"
+WORD=$(:| $ROFICMD -i -dmenu -p "Enter english word:")
 
-xdg-open "https://sentence.yourdictionary.com/$word"
+xdg-open "https://sentence.yourdictionary.com/$WORD"

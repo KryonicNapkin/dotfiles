@@ -13,7 +13,8 @@ FQBN=$(echo $AVR_FQBN)
 
 OPTIONS=$(ls $DIR | tr -d ' ')
 
-MENU_COMMAND="rofi -i -dmenu -p Select:"
+ROFICMD="rofi -show drun -no-history -matching prefix -drun-match-fields name -no-tokenize"
+MENU_COMMAND="$ROFICMD -i -dmenu -p Select:"
 
 SKETCH=$(printf "${OPTIONS}\\n" | sort | $MENU_COMMAND)
 

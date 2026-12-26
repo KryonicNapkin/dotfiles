@@ -5,7 +5,9 @@
 # Select an operation
 
 # Code
-OPTION=$(printf "Shutdown\\nReboot\\nLock\\nSuspend\\nLogout\\n" | rofi -i -dmenu -p "Operation:")
+
+ROFICMD="rofi -show drun -no-history -matching prefix -drun-match-fields name -no-tokenize"
+OPTION=$(printf "Shutdown\\nReboot\\nLock\\nSuspend\\nLogout\\n" | $ROFICMD -i -dmenu -p "Operation:")
 
 case "$OPTION" in
 "Shutdown")

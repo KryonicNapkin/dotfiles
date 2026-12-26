@@ -70,7 +70,7 @@ dunstclose = "{}misc/dunst-close.sh".format(SCRIPTD)
 # Hooks
 
 @hook.subscribe.client_new
-def new_client(client):
+def client_new(client):
     if client.name == 'Mozilla Thunderbird':
         client.togroup(8)
     if client.name == 'Discord':
@@ -207,6 +207,7 @@ keys = [
 groups = []
 
 group_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+group_keybinds = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"] 
 
 group_layouts = ["max", "monadtall", "monadtall",  "monadtall", "monadtall", "monadtall", "monadtall", "monadtall", "monadtall", "monadtall"]
 
@@ -214,16 +215,17 @@ group_layouts = ["max", "monadtall", "monadtall",  "monadtall", "monadtall", "mo
 for i in range(len(group_names)):
     groups.append(
         Group(
-            name=group_names[i],
+            label=group_names[i],
+            name=group_keybinds[i],
             layout=group_layouts[i].lower(),
         ))
 
 # Add group specific keybindings
 for i in groups:
     keys.extend([
-        Key([mod], i.name, lazy.group[i.name].toscreen(),
+        Key([mod], i.label, lazy.group[i.name].toscreen(),
             desc="Mod + number to move to that group."),
-        Key([mod, "shift"], i.name, lazy.window.togroup(i.name),
+        Key([mod, "shift"], i.label, lazy.window.togroup(i.name),
             desc="Move focused window to new group."),
     ])
 
@@ -361,7 +363,7 @@ def init_widgets_list():
                 background=colors[Colors.BG_COLOR.value],
                 cmd="{}bat -s -c -w -n".format(UTILD),
                 shell=True,
-                update_interval=10,
+                update_interval=20,
             ),
             space,
             sep,
@@ -441,7 +443,7 @@ def init_widgets_list():
             ),
             widget.DF(
                 visible_on_warn=False,
-                format="{uf}{m} {r:.0f}%",
+                format="{u:.1f}{m} {r:.1f}%",
                 foreground=colors[Colors.WHITE.value],
                 background=colors[Colors.BG_COLOR.value],
             ),

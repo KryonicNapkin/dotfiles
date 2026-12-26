@@ -6,8 +6,11 @@
 # Select a SCP 
 
 # Code
+
+ROFICMD="rofi -show drun -no-history -matching prefix -drun-match-fields name -no-tokenize"
+
 FILENAME="$HOME/.local/bin/scripts/scp_entries.txt"
-CHOICE=$(cat $FILENAME | rofi -i -dmenu -p "Select a SCP: " | grep -Eo "[0-9]{3,}")
+CHOICE=$(cat $FILENAME | $ROFICMD -i -dmenu -p "Select a SCP: " | grep -Eo "[0-9]{3,}")
 
 if [[ -z $CHOICE ]]; then
     exit 0

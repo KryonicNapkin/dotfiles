@@ -5,8 +5,10 @@
 # Select a VM and an operation
 
 # Code
+ROFICMD="rofi -show drun -no-history -matching prefix -drun-match-fields name -no-tokenize"
+
 VMS_NAME=$(virsh list --all | awk '{print $2}' | xargs | cut -d ' ' -f2- | \
-    sort | tr ' ' "\n" | rofi -i -dmenu -p "Select VM:")
+    sort | tr ' ' "\n" | $ROFICMD -i -dmenu -p "Select VM:")
 
 ACTIONS=(
     "Start"
@@ -15,7 +17,7 @@ ACTIONS=(
     "Restart"
 )
 
-ACTION=$(printf "%s\n" "${ACTIONS[@]}" | rofi -i -dmenu -p "Action:")
+ACTION=$(printf "%s\n" "${ACTIONS[@]}" | $ROFICMD -i -dmenu -p "Action:")
 
 function start() {
 	xdotool key super+0

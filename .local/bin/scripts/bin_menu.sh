@@ -5,4 +5,5 @@
 # Run specified application
 
 # Code
-rofi -i -show run
+ROFICMD="rofi -show drun -no-history -drun-match-fields name -no-tokenize"
+$ROFICMD -i -show run

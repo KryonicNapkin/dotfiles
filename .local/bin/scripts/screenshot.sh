@@ -5,6 +5,9 @@ set -xe
 # Select a type of screenshot and an action after taking the screenshot
 
 # Code
+
+ROFICMD="rofi -show drun -no-history -matching prefix -drun-match-fields name -no-tokenize"
+
 DIR="$HOME/Pictures/Screenshots"
 ACTIONS=(
     "Copy to the clipboard" 
@@ -17,13 +20,13 @@ SCREENSHOT_TYPES=(
 )
 XCLIP="xclip -selection clip -t image/png -i"
 
-SCREENSHOT_TYPE=$(printf "%s\n" "${SCREENSHOT_TYPES[@]}" | rofi -i -dmenu -p "Screenshot:")
+SCREENSHOT_TYPE=$(printf "%s\n" "${SCREENSHOT_TYPES[@]}" | $ROFICMD -i -dmenu -p "Screenshot:")
 
 if [[ -z $SCREENSHOT_TYPE ]]; then
     exit 0
 fi
 
-SELECTED_ACTION=$(printf "%s\n" "${ACTIONS[@]}" | rofi -i -dmenu -p "Action:")
+SELECTED_ACTION=$(printf "%s\n" "${ACTIONS[@]}" | $ROFICMD -i -dmenu -p "Action:")
 
 if [[ -z $SELECTED_ACTION ]]; then
     exit 0

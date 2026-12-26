@@ -1,21 +1,38 @@
-require "user.options"
-require "user.keymaps"
-require "user.plugins"
-require "user.cmp"
-require "user.lsp"
-require "user.telescope"
-require "user.treesitter"
-require "user.autopairs"
-require "user.lualine"
-require "user.comment"
-require "user.colorizer"
+vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
+vim.g.mapleader = " "
 
-vim.g.arduino_serial_cmd = 'picocom --omap crcrlf,delbs {port} -b {baud} -l --echo'
-vim.opt.termguicolors = true
-require("bufferline").setup{}
-require("todo-comments").setup{}
-vim.cmd('colorscheme onedark')
-vim.cmd('set colorcolumn=80')
-vim.opt.guicursor = "n-v-sm:block,i-c-ci-ve:block-blinkwait100-blinkon200-blinkoff500"
+-- bootstrap lazy and all plugins
+local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 
-vim.diagnostic.config({ virtual_text = true })
+if not vim.uv.fs_stat(lazypath) then
+    local repo = "https://github.com/folke/lazy.nvim.git"
+    vim.fn.system { "git", "clone", "--filter=blob:none", repo, "--branch=stable", lazypath }
+end
+
+vim.opt.rtp:prepend(lazypath)
+
+local lazy_config = require "configs.lazy"
+
+-- load plugins
+require("lazy").setup({
+    {
+      "NvChad/NvChad",
+    lazy = false,
+    branch = "v2.5",
+    import = "nvchad.plugins",
+  },
+
+  { import = "plugins" },
+}, lazy_config)
+
+-- load theme
+dofile(vim.g.base46_cache .. "defaults")
+dofile(vim.g.base46_cache .. "statusline")
+
+require "options"
+require "autocmds"
+require "configs.lspconfig"
+
+vim.schedule(function()
+  require "mappings"
+end)

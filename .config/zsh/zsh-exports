@@ -27,7 +27,7 @@ export PATH="${GOPATH}/bin":$PATH
 export PATH="$HOME/.cargo/bin":$PATH
 export EDITOR="nvim"
 export TERMINAL="alacritty"
-export BROWSER="chromium"
+export BROWSER="firefox"
 # Clipmenu
 export CM_SELECTIONS="clipboard"
 export CM_DEBUG=0
